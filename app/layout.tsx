@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -38,9 +39,14 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${cormorant.variable}`}
     >
-      <body className="font-body bg-ivory text-espresso antialiased overflow-x-hidden">
-        <Toaster position="top-center" />
-        {children}
+      <body
+        suppressHydrationWarning
+        className="font-body bg-ivory text-espresso antialiased overflow-x-hidden"
+      >
+        <CartProvider>
+          <Toaster position="top-center" />
+          {children}
+        </CartProvider>
       </body>
     </html>
   );
